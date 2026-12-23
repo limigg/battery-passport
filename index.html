@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b6e4f'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='13' fill='white' font-family='Arial'%3EBP%3C/text%3E%3C/svg%3E">
+<title>DEMO — EU Battery Passport · VoltPeak LMT-4820</title>
+<style>
+  :root{--bg:#f4f6f8;--card:#fff;--ink:#14213d;--muted:#5b6475;--brand:#0b6e4f;--brand2:#13a06f;--warn:#b45309;--line:#e3e7ec;--demo:#d92d20}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+  .demo-bar{background:repeating-linear-gradient(45deg,var(--demo),var(--demo) 12px,#b42318 12px,#b42318 24px);color:#fff;text-align:center;font-weight:700;letter-spacing:.08em;padding:8px 10px;font-size:13px;position:sticky;top:0;z-index:5}
+  header{background:linear-gradient(135deg,#0b3d2e,#0b6e4f);color:#fff;padding:22px 18px 26px}
+  .wrap{max-width:760px;margin:0 auto}
+  .kicker{font-size:12px;opacity:.85;text-transform:uppercase;letter-spacing:.12em}
+  h1{margin:6px 0 2px;font-size:24px}
+  .sub{opacity:.9;font-size:14px}
+  .badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .badge{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:3px 10px;font-size:12px}
+  .badge.demo{background:#fff;color:var(--demo);font-weight:700;border-color:#fff}
+  main{padding:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+  h2{font-size:17px;margin:0 0 10px}
+  h3{font-size:14px;margin:16px 0 6px;color:var(--brand)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  @media(max-width:420px){.grid{grid-template-columns:1fr}}
+  .stat{background:#f7faf8;border:1px solid var(--line);border-radius:10px;padding:10px}
+  .stat .v{font-size:20px;font-weight:700}
+  .stat .l{font-size:12px;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  td,th{padding:7px 4px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+  td:first-child{color:var(--muted);width:52%}
+  .ref{display:inline-block;font-size:11px;color:var(--muted);background:#eef1f4;border-radius:4px;padding:0 5px;margin-left:4px}
+  .tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;-webkit-overflow-scrolling:touch}
+  .tab{flex:1 0 auto;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer}
+  .tab[aria-selected="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .panel[hidden]{display:none}
+  .lock{display:inline-flex;align-items:center;gap:6px;background:#fff7ed;color:var(--warn);border:1px solid #fed7aa;border-radius:8px;padding:6px 10px;font-size:12px;margin-bottom:10px}
+  .bar{height:10px;background:#e8ecef;border-radius:999px;overflow:hidden;margin:4px 0 10px}
+  .bar>span{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--brand2))}
+  .dl{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;background:#0f172a;color:#d1fae5;padding:10px;border-radius:8px;word-break:break-all}
+  .qrbox{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .qrbox img,.qr-svg svg,.share-qr svg{width:140px;height:140px;border:1px solid var(--line);border-radius:8px;background:#fff;display:block}
+  .share-qr{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+  .share-qr svg{width:180px;height:180px}
+  .share-copy{flex:1;min-width:200px}
+  .share-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .share-actions button{border:1px solid var(--brand);background:var(--brand);color:#fff;border-radius:10px;padding:8px 12px;font-size:13px;font-weight:600;cursor:pointer}
+  .share-actions button.secondary{background:#fff;color:var(--brand)}
+  .note{font-size:12px;color:var(--muted)}
+  .placeholder{background:#f8fafc;border:1px dashed #cbd5e1;border-radius:8px;padding:8px 10px;font-size:13px;color:var(--muted);margin-top:4px}
+  footer{padding:6px 14px 30px}
+  .disclaimer{font-size:12px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+  a{color:var(--brand)}
+  .wm{position:fixed;inset:0;pointer-events:none;z-index:4;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='200'><text x='20' y='120' transform='rotate(-25 150 100)' font-family='Arial' font-size='34' fill='rgba(217,45,32,0.07)' font-weight='bold'>DEMO / EXAMPLE DATA</text></svg>") repeat}
+</style>
+</head>
+<body>
+<div class="wm" aria-hidden="true"></div>
+<div class="demo-bar">DEMO / EXAMPLE DATA — NOT A REAL BATTERY PASSPORT · 演示样例 / 示例数据</div>
+
+<header>
+  <div class="wrap">
+    <div class="kicker">EU Battery Passport · Regulation (EU) 2023/1542</div>
+    <h1>VoltPeak LMT-4820</h1>
+    <div class="sub">48 V 20 Ah E-Bike Battery Pack · Light means of transport (LMT) battery</div>
+    <div class="badges">
+      <span class="badge demo">DEMO / EXAMPLE DATA</span>
+      <span class="badge">Status: Original</span>
+      <span class="badge">Fictional sample product</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="card">
+    <div class="grid">
+      <div class="stat"><div class="v">48 V</div><div class="l">Nominal voltage</div></div>
+      <div class="stat"><div class="v">20 Ah</div><div class="l">Rated capacity</div></div>
+      <div class="stat"><div class="v">960 Wh</div><div class="l">Nominal energy (calculated)</div></div>
+      <div class="stat"><div class="v">Li-ion NMC</div><div class="l">Chemistry</div></div>
+    </div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="t1" aria-controls="p1" aria-selected="true">Public</button>
+    <button class="tab" role="tab" id="t2" aria-controls="p2" aria-selected="false">Legitimate Interest</button>
+    <button class="tab" role="tab" id="t3" aria-controls="p3" aria-selected="false">Compliance &amp; Documents</button>
+  </div>
+
+  <!-- PUBLIC -->
+  <section class="panel" id="p1" role="tabpanel" aria-labelledby="t1">
+    <div class="card">
+      <h2>Identification <span class="ref">Annex XIII 1(a) · Annex VI A</span></h2>
+      <table>
+        <tr><td>Unique product identifier</td><td>Example GS1 Digital Link (see below)</td></tr>
+        <tr><td>Manufacturer</td><td>VoltPeak Energy (fictional sample)</td></tr>
+        <tr><td>Manufacturer contact address</td><td>Example address, Shenzhen, Guangdong, China</td></tr>
+        <tr><td>Battery category</td><td>LMT battery</td></tr>
+        <tr><td>Model identification</td><td>LMT-4820</td></tr>
+        <tr><td>Serial number (example)</td><td>VP4820-DEMO-000123</td></tr>
+        <tr><td>Place of manufacture</td><td>Shenzhen, Guangdong, China</td></tr>
+        <tr><td>Date of manufacture</td><td>03/2027 (example)</td></tr>
+        <tr><td>Weight</td><td>5.4 kg</td></tr>
+        <tr><td>Capacity</td><td>20 Ah</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>Materials &amp; safety <span class="ref">Annex VI A (7)–(10)</span></h2>
+      <table>
+        <tr><td>Chemistry</td><td>Lithium-ion, NMC (LiNiMnCoO₂)</td></tr>
+        <tr><td>Hazardous substances (other than Hg, Cd, Pb)</td><td>Example: electrolyte containing organic carbonate solvents and LiPF₆</td></tr>
+        <tr><td>Usable extinguishing agent</td><td>Water (large quantities), ABC dry powder</td></tr>
+        <tr><td>Critical raw materials (&gt; 0.1% w/w)</td><td>Lithium, cobalt, nickel, natural graphite, manganese, copper, aluminium (example list)</td></tr>
+        <tr><td>Share of renewable content <span class="ref">1(f)</span></td><td>Not declared (example)</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>Performance &amp; durability <span class="ref">Annex XIII 1(g)–(p)</span></h2>
+      <table>
+        <tr><td>Minimal / nominal / maximum voltage</td><td>39.0 V / 48.0 V / 54.6 V</td></tr>
+        <tr><td>Original power capability and limits</td><td>1,000 W continuous · 1,300 W peak (example)</td></tr>
+        <tr><td>Expected lifetime (cycles) and reference test</td><td>800 cycles to 70% capacity · example test at 0.5C charge / 1C discharge, 25 °C, 100% DoD</td></tr>
+        <tr><td>Temperature range when not in use</td><td>−20 °C … +45 °C (example)</td></tr>
+        <tr><td>Commercial warranty for calendar life</td><td>24 months</td></tr>
+        <tr><td>Round-trip energy efficiency: initial / at 50% cycle life</td><td>94% / 91% (example)</td></tr>
+        <tr><td>Internal resistance: cell / pack</td><td>22 mΩ per cell / 310 mΩ pack (example)</td></tr>
+        <tr><td>C-rate of relevant cycle-life test</td><td>Charge 0.5C · discharge 1C</td></tr>
+        <tr><td>Capacity threshold for exhaustion <span class="ref">1(k)</span></td><td>Not applicable (EV batteries only)</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>Environmental summary <span class="ref">Annex XIII 1(c), 1(e)</span></h2>
+      <p class="note">According to the European Commission's Battery Passport guidance and FAQ, carbon footprint and recycled content information is <strong>not required to be filled or displayed as of 18 February 2027</strong>; it applies later according to Articles 7 and 8. Shown here only as an illustrative layout.</p>
+      <h3>Carbon footprint (illustrative)</h3>
+      <div class="bar"><span style="width:62%"></span></div>
+      <div class="grid">
+        <div class="stat"><div class="v">— </div><div class="l">kg CO₂e / kWh (not declared in demo)</div></div>
+        <div class="stat"><div class="v">Later</div><div class="l">Applies from the date set in Art. 7</div></div>
+      </div>
+      <h3>Recycled content (illustrative)</h3>
+      <div class="note">Cobalt</div><div class="bar"><span style="width:0%"></span></div>
+      <div class="note">Lithium</div><div class="bar"><span style="width:0%"></span></div>
+      <div class="note">Nickel</div><div class="bar"><span style="width:0%"></span></div>
+      <p class="note">For LMT batteries, recycled-content documentation applies from 18 August 2033 or 24 months after the relevant delegated act, whichever is later (Art. 8(1)).</p>
+    </div>
+
+    <div class="card">
+      <h2>Marking, conformity &amp; end of life <span class="ref">Annex XIII 1(q)–(s)</span></h2>
+      <table>
+        <tr><td>Separate collection symbol (Art. 13(4))</td><td>Yes (example)</td></tr>
+        <tr><td>Cd / Pb marking (Art. 13(5))</td><td>Not applicable (example)</td></tr>
+        <tr><td>EU declaration of conformity (Art. 18)</td><td><span class="placeholder">DEMO — link to EU DoC would appear here</span></td></tr>
+        <tr><td>Waste battery prevention &amp; management (Art. 74(1)(a)–(f))</td><td>Do not dispose of with household waste. Return used batteries to designated collection points. Handle damaged lithium batteries with care and keep away from heat. Labels and symbols are explained in the user manual. (Example text)</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>QR code &amp; identifier</h2>
+      <div class="qrbox">
+        <div class="qr-svg" id="gs1-qr" role="img" aria-label="Demo QR code encoding an example GS1 Digital Link"></div>
+        <div style="flex:1;min-width:200px">
+          <div class="dl">https://id.gs1.org/01/09506000134352/21/VP4820DEMO000123</div>
+          <p class="note">Example GS1 Digital Link URI using GS1's documentation example GTIN <code>09506000134352</code>. It is not issued to any real company. Regulation (EU) 2023/1542 Art. 77(3) requires the QR code and unique identifier to comply with ISO/IEC 15459-1 to -6 or equivalent; it does not mandate GS1.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEGITIMATE INTEREST -->
+  <section class="panel" id="p2" role="tabpanel" aria-labelledby="t2" hidden>
+    <div class="lock">🔒 Restricted — persons with a legitimate interest and the Commission (Annex XIII point 2). Access rules for "legitimate interest" are to be defined by a forthcoming implementing act.</div>
+    <div class="card">
+      <h2>Detailed composition <span class="ref">Annex XIII 2(a)</span></h2>
+      <table>
+        <tr><td>Cathode</td><td>NMC (example), aluminium current collector</td></tr>
+        <tr><td>Anode</td><td>Graphite (example), copper current collector</td></tr>
+        <tr><td>Electrolyte</td><td>LiPF₆ in organic carbonate solvents (example)</td></tr>
+      </table>
+      <h2 style="margin-top:16px">Spare parts <span class="ref">Annex XIII 2(b)</span></h2>
+      <table>
+        <tr><td>BMS board</td><td>VP-BMS-13S-30A (example part no.)</td></tr>
+        <tr><td>Connector / discharge port</td><td>VP-CONN-4820 (example)</td></tr>
+        <tr><td>Replacement spares source</td><td>Example service contact</td></tr>
+      </table>
+      <h2 style="margin-top:16px">Dismantling information <span class="ref">Annex XIII 2(c)</span></h2>
+      <table>
+        <tr><td>Exploded diagram</td><td><span class="placeholder">DEMO — exploded diagram showing cell locations</span></td></tr>
+        <tr><td>Disassembly sequence</td><td>1) Remove enclosure screws → 2) disconnect BMS → 3) remove cell holder → 4) separate cells (example)</td></tr>
+        <tr><td>Fastening techniques</td><td>6 × Torx T10 screws, 4 × snap clips (example)</td></tr>
+        <tr><td>Tools required</td><td>Torx T10 driver, plastic pry tool</td></tr>
+        <tr><td>Warnings</td><td>Risk of short circuit if nickel strips are damaged</td></tr>
+        <tr><td>Number of cells and layout</td><td>65 cells, 13S5P, 18650 (example)</td></tr>
+      </table>
+      <h2 style="margin-top:16px">Safety measures <span class="ref">Annex XIII 2(d)</span></h2>
+      <div class="placeholder">DEMO — link to safety manual / SDS</div>
+    </div>
+
+    <div class="lock">🔒 Restricted — persons with a legitimate interest only (Annex XIII point 4, individual battery data).</div>
+    <div class="card">
+      <h2>Individual battery performance &amp; durability <span class="ref">Annex XIII 4(a)</span></h2>
+      <table>
+        <tr><td>Rated capacity / capacity fade</td><td>20.1 Ah / 0% (as placed on the market, example)</td></tr>
+        <tr><td>Power / power fade</td><td>1,000 W / 0%</td></tr>
+        <tr><td>Internal resistance / increase</td><td>308 mΩ / 0%</td></tr>
+        <tr><td>Expected lifetime</td><td>800 cycles · 5 years (example)</td></tr>
+      </table>
+      <h2 style="margin-top:16px">State of health <span class="ref">Annex XIII 4(b)</span></h2>
+      <table>
+        <tr><td>Remaining capacity</td><td>20.1 Ah (example)</td></tr>
+        <tr><td>Remaining power capability</td><td>1,000 W (example)</td></tr>
+      </table>
+      <h2 style="margin-top:16px">Status &amp; use data <span class="ref">Annex XIII 4(c)–(d)</span></h2>
+      <table>
+        <tr><td>Battery status</td><td>Original</td></tr>
+        <tr><td>Charge/discharge cycles</td><td>— (may be empty for a new battery)</td></tr>
+        <tr><td>Negative events</td><td>— (may be empty for a new battery)</td></tr>
+        <tr><td>Operating temperature / state of charge history</td><td>— (may be empty for a new battery)</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- COMPLIANCE -->
+  <section class="panel" id="p3" role="tabpanel" aria-labelledby="t3" hidden>
+    <div class="lock">🔒 Restricted — notified bodies, market surveillance authorities and the Commission (Annex XIII point 3).</div>
+    <div class="card">
+      <h2>Test report results <span class="ref">Annex XIII 3</span></h2>
+      <table>
+        <tr><td>UN 38.3 transport test</td><td><span class="placeholder">DEMO — link to test report</span></td></tr>
+        <tr><td>Safety standard test (e.g. EN 50604-1 / IEC 62133-2, as applicable)</td><td><span class="placeholder">DEMO — link to test report</span></td></tr>
+        <tr><td>Performance &amp; durability test (Art. 10, Annex IV)</td><td><span class="placeholder">DEMO — link to test report</span></td></tr>
+      </table>
+      <p class="note">Which test reports are required depends on the battery category and the applicable conformity assessment procedure.</p>
+    </div>
+    <div class="card">
+      <h2>Public documents</h2>
+      <table>
+        <tr><td>EU declaration of conformity <span class="ref">1(r)</span></td><td><span class="placeholder">DEMO — link</span></td></tr>
+        <tr><td>User manual &amp; safety instructions</td><td><span class="placeholder">DEMO — link</span></td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h2>Responsibility</h2>
+      <p class="note">Under Art. 77(4), the economic operator placing the battery on the EU market is responsible for ensuring that passport information is accurate, complete and up to date. It may authorise another operator in writing to act on its behalf; this does not transfer ultimate responsibility (European Commission DPP FAQ for batteries, 2.1).</p>
+    </div>
+  </section>
+
+  <div class="card" id="share-scan">
+    <h2>Share / Scan QR Code</h2>
+    <div class="share-qr">
+      <div class="qr-svg" id="share-qr" role="img" aria-label="QR code for this battery passport page"></div>
+      <div class="share-copy">
+        <p class="note">Scan this code to open the current page. The QR code is generated in the browser from <code>window.location.href</code> and does not load any external image or CDN.</p>
+        <div class="dl" id="share-url"></div>
+        <div class="share-actions">
+          <button type="button" id="copy-url">Copy page URL</button>
+          <button type="button" class="secondary" id="refresh-qr">Refresh QR code</button>
+        </div>
+        <p class="note" id="share-status" role="status"></p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="wrap">
+  <div class="disclaimer">
+    <strong>Disclaimer.</strong> This page is a <strong>demonstration mock-up</strong> created to illustrate how an EU Battery Passport could be presented. "VoltPeak", "VoltPeak Energy" and "LMT-4820" are fictional; all values are <strong>example data</strong> and do not describe any real product, manufacturer or test result. This page is not registered in the EU Digital Product Passport Registry, is not issued or endorsed by the European Union or any notified body, and is not a compliance certification or legal advice. Field structure is based on Annex XIII of Regulation (EU) 2023/1542 and the European Commission's "Digital Batteries Passport – data points by category" guidance (Version 5, 23 December 2026).
+    <br><br>
+    <strong>免责声明：</strong>本页面仅为演示样例，产品与数据均为虚构，不代表任何真实产品或检测结果，未在欧盟 DPP 注册库登记，不构成合规认证或法律意见。
+  </div>
+</footer>
+
+<script>
+/* Compact QR Code encoder (byte mode, ECC M, versions 1-20). Public-domain style implementation for this static page. */
+(function (root) {
+  "use strict";
+
+  var EXP = new Uint8Array(512);
+  var LOG = new Uint8Array(256);
+  (function initGf() {
+    var x = 1;
+    for (var i = 0; i < 255; i++) {
+      EXP[i] = x;
+      LOG[x] = i;
+      x <<= 1;
+      if (x & 0x100) x ^= 0x11d;
+    }
+    for (var j = 255; j < 512; j++) EXP[j] = EXP[j - 255];
+  })();
+
+  function gfMul(a, b) {
+    if (!a || !b) return 0;
+    return EXP[LOG[a] + LOG[b]];
+  }
+
+  function rsGenerator(ecLen) {
+    var poly = [1];
+    for (var i = 0; i < ecLen; i++) {
+      var next = new Array(poly.length + 1);
+      for (var k = 0; k < next.length; k++) next[k] = 0;
+      for (var j = 0; j < poly.length; j++) {
+        next[j] ^= poly[j];
+        next[j + 1] ^= gfMul(poly[j], EXP[i]);
+      }
+      poly = next;
+    }
+    return poly;
+  }
+
+  function rsEncode(data, ecLen) {
+    var gen = rsGenerator(ecLen);
+    var res = new Array(ecLen);
+    for (var i = 0; i < ecLen; i++) res[i] = 0;
+    for (var d = 0; d < data.length; d++) {
+      var factor = data[d] ^ res[0];
+      res.shift();
+      res.push(0);
+      if (factor) {
+        for (var j = 0; j < ecLen; j++) res[j] ^= gfMul(gen[j + 1], factor);
+      }
+    }
+    return res;
+  }
+
+  /* [totalCw, ecPerBlock, g1Blocks, g1Data, g2Blocks, g2Data] for ECC M */
+  var EC_M = [
+    null,
+    [26, 10, 1, 16, 0, 0],
+    [44, 16, 1, 28, 0, 0],
+    [70, 26, 1, 44, 0, 0],
+    [100, 18, 2, 32, 0, 0],
+    [134, 24, 2, 43, 0, 0],
+    [172, 16, 4, 27, 0, 0],
+    [196, 18, 4, 31, 0, 0],
+    [242, 22, 2, 38, 2, 39],
+    [292, 22, 3, 36, 2, 37],
+    [346, 26, 4, 43, 1, 44],
+    [404, 30, 1, 50, 4, 51],
+    [466, 22, 6, 36, 2, 37],
+    [532, 22, 8, 37, 1, 38],
+    [581, 24, 4, 40, 5, 41],
+    [655, 24, 5, 41, 5, 42],
+    [733, 28, 7, 45, 3, 46],
+    [815, 28, 10, 46, 1, 47],
+    [901, 26, 9, 43, 4, 44],
+    [991, 26, 3, 44, 11, 45],
+    [1085, 26, 3, 41, 13, 42]
+  ];
+
+  var ALIGN = [
+    null,
+    [],
+    [6, 18],
+    [6, 22],
+    [6, 26],
+    [6, 30],
+    [6, 34],
+    [6, 22, 38],
+    [6, 24, 42],
+    [6, 26, 46],
+    [6, 28, 50],
+    [6, 30, 54],
+    [6, 32, 58],
+    [6, 34, 62],
+    [6, 26, 46, 66],
+    [6, 26, 48, 70],
+    [6, 26, 50, 74],
+    [6, 30, 54, 78],
+    [6, 30, 56, 82],
+    [6, 30, 58, 86],
+    [6, 34, 62, 90]
+  ];
+
+  var REMAINDER = [0, 0, 7, 7, 7, 7, 7, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3, 3];
+
+  function dataCapacity(ver) {
+    var t = EC_M[ver];
+    return t[2] * t[3] + t[4] * t[5];
+  }
+
+  function utf8Bytes(str) {
+    var out = [];
+    for (var i = 0; i < str.length; i++) {
+      var c = str.charCodeAt(i);
+      if (c < 0x80) out.push(c);
+      else if (c < 0x800) {
+        out.push(0xc0 | (c >> 6), 0x80 | (c & 0x3f));
+      } else if (c >= 0xd800 && c <= 0xdbff && i + 1 < str.length) {
+        var c2 = str.charCodeAt(++i);
+        var u = 0x10000 + ((c & 0x3ff) << 10) + (c2 & 0x3ff);
+        out.push(0xf0 | (u >> 18), 0x80 | ((u >> 12) & 0x3f), 0x80 | ((u >> 6) & 0x3f), 0x80 | (u & 0x3f));
+      } else {
+        out.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 0x3f), 0x80 | (c & 0x3f));
+      }
+    }
+    return out;
+  }
+
+  function chooseVersion(byteLen) {
+    for (var v = 1; v <= 20; v++) {
+      var lenBits = v < 10 ? 8 : 16;
+      var bits = 4 + lenBits + byteLen * 8;
+      if (Math.ceil(bits / 8) <= dataCapacity(v)) return v;
+    }
+    throw new Error("QR payload too long");
+  }
+
+  function BitBuffer() {
+    this.bits = [];
+  }
+  BitBuffer.prototype.put = function (val, len) {
+    for (var i = len - 1; i >= 0; i--) this.bits.push((val >>> i) & 1);
+  };
+  BitBuffer.prototype.toBytes = function (capacity) {
+    var bits = this.bits.slice();
+    var term = Math.min(4, capacity * 8 - bits.length);
+    for (var t = 0; t < term; t++) bits.push(0);
+    while (bits.length % 8) bits.push(0);
+    var bytes = [];
+    for (var i = 0; i < bits.length; i += 8) {
+      var b = 0;
+      for (var j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+      bytes.push(b);
+    }
+    var pad = 0xec;
+    while (bytes.length < capacity) {
+      bytes.push(pad);
+      pad = pad === 0xec ? 0x11 : 0xec;
+    }
+    return bytes;
+  };
+
+  function buildCodewords(bytes, ver) {
+    var cap = dataCapacity(ver);
+    var bb = new BitBuffer();
+    bb.put(0x4, 4);
+    bb.put(bytes.length, ver < 10 ? 8 : 16);
+    for (var i = 0; i < bytes.length; i++) bb.put(bytes[i], 8);
+    var data = bb.toBytes(cap);
+    var t = EC_M[ver];
+    var blocks = [];
+    var offset = 0;
+    function addBlocks(count, dataLen) {
+      for (var b = 0; b < count; b++) {
+        var chunk = data.slice(offset, offset + dataLen);
+        offset += dataLen;
+        blocks.push({ data: chunk, ec: rsEncode(chunk, t[1]) });
+      }
+    }
+    addBlocks(t[2], t[3]);
+    addBlocks(t[4], t[5]);
+    var maxData = Math.max(t[3], t[5] || 0);
+    var out = [];
+    for (var i = 0; i < maxData; i++) {
+      for (var b = 0; b < blocks.length; b++) {
+        if (i < blocks[b].data.length) out.push(blocks[b].data[i]);
+      }
+    }
+    for (var e = 0; e < t[1]; e++) {
+      for (var b2 = 0; b2 < blocks.length; b2++) out.push(blocks[b2].ec[e]);
+    }
+    return out;
+  }
+
+  function sizeOf(ver) {
+    return 21 + (ver - 1) * 4;
+  }
+
+  function makeMatrix(ver) {
+    var n = sizeOf(ver);
+    var m = [];
+    var reserved = [];
+    for (var r = 0; r < n; r++) {
+      m[r] = new Array(n);
+      reserved[r] = new Array(n);
+      for (var c = 0; c < n; c++) {
+        m[r][c] = 0;
+        reserved[r][c] = false;
+      }
+    }
+    return { n: n, m: m, reserved: reserved };
+  }
+
+  function setFn(g, r, c, dark) {
+    if (r < 0 || c < 0 || r >= g.n || c >= g.n) return;
+    g.m[r][c] = dark ? 1 : 0;
+    g.reserved[r][c] = true;
+  }
+
+  function placeFinder(g, r0, c0) {
+    for (var r = -1; r <= 7; r++) {
+      for (var c = -1; c <= 7; c++) {
+        var rr = r0 + r, cc = c0 + c;
+        if (rr < 0 || cc < 0 || rr >= g.n || cc >= g.n) continue;
+        var dark = r >= 0 && r <= 6 && c >= 0 && c <= 6 && (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4));
+        setFn(g, rr, cc, dark);
+      }
+    }
+  }
+
+  function placeAlign(g, ver) {
+    var pos = ALIGN[ver];
+    for (var i = 0; i < pos.length; i++) {
+      for (var j = 0; j < pos.length; j++) {
+        var r = pos[i], c = pos[j];
+        if (g.reserved[r][c]) continue;
+        for (var dr = -2; dr <= 2; dr++) {
+          for (var dc = -2; dc <= 2; dc++) {
+            var dark = Math.max(Math.abs(dr), Math.abs(dc)) !== 1;
+            setFn(g, r + dr, c + dc, dark);
+          }
+        }
+      }
+    }
+  }
+
+  function placeTiming(g) {
+    for (var i = 8; i < g.n - 8; i++) {
+      if (!g.reserved[6][i]) setFn(g, 6, i, i % 2 === 0);
+      if (!g.reserved[i][6]) setFn(g, i, 6, i % 2 === 0);
+    }
+  }
+
+  function reserveFormat(g) {
+    for (var i = 0; i < 9; i++) {
+      if (i !== 6) {
+        g.reserved[8][i] = true;
+        g.reserved[i][8] = true;
+      }
+    }
+    for (var j = 0; j < 8; j++) {
+      g.reserved[8][g.n - 1 - j] = true;
+      g.reserved[g.n - 1 - j][8] = true;
+    }
+    setFn(g, g.n - 8, 8, true);
+  }
+
+  function reserveVersion(g, ver) {
+    if (ver < 7) return;
+    for (var i = 0; i < 6; i++) {
+      for (var j = 0; j < 3; j++) {
+        g.reserved[i][g.n - 11 + j] = true;
+        g.reserved[g.n - 11 + j][i] = true;
+      }
+    }
+  }
+
+  function maskFn(mask, r, c) {
+    switch (mask) {
+      case 0: return (r + c) % 2 === 0;
+      case 1: return r % 2 === 0;
+      case 2: return c % 3 === 0;
+      case 3: return (r + c) % 3 === 0;
+      case 4: return (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0;
+      case 5: return ((r * c) % 2) + ((r * c) % 3) === 0;
+      case 6: return (((r * c) % 2) + ((r * c) % 3)) % 2 === 0;
+      default: return (((r + c) % 2) + ((r * c) % 3)) % 2 === 0;
+    }
+  }
+
+  function placeData(g, codewords, ver, mask) {
+    var bits = [];
+    for (var i = 0; i < codewords.length; i++) {
+      for (var b = 7; b >= 0; b--) bits.push((codewords[i] >>> b) & 1);
+    }
+    for (var rmd = 0; rmd < REMAINDER[ver]; rmd++) bits.push(0);
+    var bit = 0;
+    var upward = true;
+    for (var col = g.n - 1; col > 0; col -= 2) {
+      if (col === 6) col--;
+      for (var irow = 0; irow < g.n; irow++) {
+        var row = upward ? g.n - 1 - irow : irow;
+        for (var dc = 0; dc < 2; dc++) {
+          var c = col - dc;
+          if (g.reserved[row][c]) continue;
+          var dark = bit < bits.length ? bits[bit] : 0;
+          bit++;
+          if (maskFn(mask, row, c)) dark ^= 1;
+          g.m[row][c] = dark;
+        }
+      }
+      upward = !upward;
+    }
+  }
+
+  function bchFormat(data) {
+    var d = data << 10;
+    for (var i = 14; i >= 10; i--) {
+      if ((d >>> i) & 1) d ^= 0x537 << (i - 10);
+    }
+    return ((data << 10) | d) ^ 0x5412;
+  }
+
+  function bchVersion(ver) {
+    var d = ver << 12;
+    for (var i = 17; i >= 12; i--) {
+      if ((d >>> i) & 1) d ^= 0x1f25 << (i - 12);
+    }
+    return (ver << 12) | d;
+  }
+
+  function placeFormat(g, mask) {
+    var bits = bchFormat((0x0 << 3) | mask); /* ECC M = 00 */
+    for (var i = 0; i < 15; i++) {
+      var dark = ((bits >>> i) & 1) === 1;
+      if (i < 6) setFn(g, i, 8, dark);
+      else if (i < 8) setFn(g, i + 1, 8, dark);
+      else setFn(g, g.n - 15 + i, 8, dark);
+
+      if (i < 8) setFn(g, 8, g.n - i - 1, dark);
+      else if (i < 9) setFn(g, 8, 7, dark);
+      else setFn(g, 8, 15 - i - 1, dark);
+    }
+    setFn(g, g.n - 8, 8, true);
+  }
+
+  function placeVersion(g, ver) {
+    if (ver < 7) return;
+    var bits = bchVersion(ver);
+    var k = 0;
+    for (var i = 0; i < 6; i++) {
+      for (var j = 0; j < 3; j++) {
+        var dark = ((bits >>> k) & 1) === 1;
+        k++;
+        setFn(g, i, g.n - 11 + j, dark);
+        setFn(g, g.n - 11 + j, i, dark);
+      }
+    }
+  }
+
+  function penalty(g) {
+    var n = g.n, m = g.m, score = 0;
+    function runScore(get) {
+      for (var a = 0; a < n; a++) {
+        var run = 1;
+        for (var b = 1; b < n; b++) {
+          if (get(a, b) === get(a, b - 1)) run++;
+          else {
+            if (run >= 5) score += 3 + (run - 5);
+            run = 1;
+          }
+        }
+        if (run >= 5) score += 3 + (run - 5);
+      }
+    }
+    runScore(function (r, c) { return m[r][c]; });
+    runScore(function (c, r) { return m[r][c]; });
+    for (var r = 0; r < n - 1; r++) {
+      for (var c = 0; c < n - 1; c++) {
+        var v = m[r][c];
+        if (v === m[r][c + 1] && v === m[r + 1][c] && v === m[r + 1][c + 1]) score += 3;
+      }
+    }
+    var pat1 = [1, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0];
+    var pat2 = [0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 1];
+    function match(get, a, b, pat) {
+      for (var i = 0; i < 11; i++) if (get(a, b + i) !== pat[i]) return false;
+      return true;
+    }
+    for (var r2 = 0; r2 < n; r2++) {
+      for (var c2 = 0; c2 <= n - 11; c2++) {
+        if (match(function (r, c) { return m[r][c]; }, r2, c2, pat1) || match(function (r, c) { return m[r][c]; }, r2, c2, pat2)) score += 40;
+      }
+    }
+    for (var c3 = 0; c3 < n; c3++) {
+      for (var r3 = 0; r3 <= n - 11; r3++) {
+        if (match(function (c, r) { return m[r][c]; }, c3, r3, pat1) || match(function (c, r) { return m[r][c]; }, c3, r3, pat2)) score += 40;
+      }
+    }
+    var dark = 0;
+    for (var rr = 0; rr < n; rr++) for (var cc = 0; cc < n; cc++) dark += m[rr][cc];
+    var pct = (dark * 100) / (n * n);
+    score += Math.floor(Math.abs(pct - 50) / 5) * 10;
+    return score;
+  }
+
+  function cloneGrid(g) {
+    var n = g.n;
+    var m = [];
+    var reserved = [];
+    for (var r = 0; r < n; r++) {
+      m[r] = g.m[r].slice();
+      reserved[r] = g.reserved[r].slice();
+    }
+    return { n: n, m: m, reserved: reserved };
+  }
+
+  function encode(text) {
+    var bytes = utf8Bytes(String(text));
+    var ver = chooseVersion(bytes.length);
+    var codewords = buildCodewords(bytes, ver);
+    var base = makeMatrix(ver);
+    placeFinder(base, 0, 0);
+    placeFinder(base, 0, base.n - 7);
+    placeFinder(base, base.n - 7, 0);
+    placeAlign(base, ver);
+    placeTiming(base);
+    reserveFormat(base);
+    reserveVersion(base, ver);
+    var best = null, bestScore = Infinity, bestMask = 0;
+    for (var mask = 0; mask < 8; mask++) {
+      var g = cloneGrid(base);
+      placeData(g, codewords, ver, mask);
+      placeFormat(g, mask);
+      placeVersion(g, ver);
+      var sc = penalty(g);
+      if (sc < bestScore) {
+        bestScore = sc;
+        best = g;
+        bestMask = mask;
+      }
+    }
+    return { version: ver, mask: bestMask, size: best.n, modules: best.m };
+  }
+
+  function toSvg(text, opts) {
+    opts = opts || {};
+    var qr = encode(text);
+    var margin = opts.margin == null ? 4 : opts.margin;
+    var dim = qr.size + margin * 2;
+    var dark = opts.dark || "#14213d";
+    var light = opts.light || "#ffffff";
+    var path = "";
+    for (var r = 0; r < qr.size; r++) {
+      for (var c = 0; c < qr.size; c++) {
+        if (qr.modules[r][c]) path += "M" + (c + margin) + " " + (r + margin) + "h1v1h-1z";
+      }
+    }
+    var label = opts.label || "QR code";
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + dim + " " + dim + '" role="img" aria-label="' + label.replace(/"/g, "&quot;") + '" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="' + light + '"/><path fill="' + dark + '" d="' + path + '"/></svg>';
+  }
+
+  root.BatteryPassportQR = { encode: encode, toSvg: toSvg };
+})(typeof window !== "undefined" ? window : globalThis);
+
+  const tabs=[...document.querySelectorAll('.tab')];
+  tabs.forEach(t=>t.addEventListener('click',()=>{
+    tabs.forEach(x=>{const sel=x===t;x.setAttribute('aria-selected',sel);document.getElementById(x.getAttribute('aria-controls')).hidden=!sel;});
+    window.scrollTo({top:0,behavior:'smooth'});
+  }));
+
+  function renderQr(target, text, label) {
+    target.innerHTML = BatteryPassportQR.toSvg(text, { label: label });
+  }
+
+  function renderShareQr() {
+    const url = window.location.href;
+    document.getElementById('share-url').textContent = url;
+    renderQr(document.getElementById('share-qr'), url, 'QR code linking to this battery passport page');
+  }
+
+  const gs1 = document.querySelector('#p1 .dl');
+  if (gs1) {
+    renderQr(document.getElementById('gs1-qr'), gs1.textContent.trim(), 'Demo QR code encoding an example GS1 Digital Link');
+  }
+  renderShareQr();
+
+  document.getElementById('refresh-qr').addEventListener('click', () => {
+    renderShareQr();
+    document.getElementById('share-status').textContent = 'QR code refreshed.';
+  });
+  document.getElementById('copy-url').addEventListener('click', async () => {
+    const status = document.getElementById('share-status');
+    const url = window.location.href;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(url);
+      } else {
+        const input = document.createElement('textarea');
+        input.value = url;
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand('copy');
+        input.remove();
+      }
+      status.textContent = 'Page URL copied.';
+    } catch (err) {
+      status.textContent = 'Copy the URL shown above.';
+    }
+  });
+</script>
+</body>
+</html>
