@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>US CPSC eFiling Data-Prep — Sample Deliverable / 演示样例（EXAMPLE DATA）</title>
+<style>
+  :root{--navy:#0b2e4f;--amber:#f59e0b;--line:#dbe3ec;--muted:#64748b;--green:#15803d;--greenbg:#dcfce7;--amberbg:#fef3c7;--amberfg:#92400e;--red:#b91c1c;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",Helvetica,Arial,sans-serif;color:#1f2937;background:#f3f6fa;line-height:1.55;font-size:15px}
+  .banner{background:#b91c1c;color:#fff;text-align:center;font-weight:700;letter-spacing:.5px;padding:7px 12px;font-size:13px}
+  header.top{background:var(--navy);color:#fff;padding:26px 18px 30px}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+  header.top .wrap{padding:0 18px}
+  .kicker{display:inline-block;background:var(--amber);color:#1f2937;font-weight:700;font-size:12px;padding:2px 9px;border-radius:4px}
+  h1{font-size:26px;margin:10px 0 4px;line-height:1.3}
+  header.top p{margin:0;color:#cbd5e1}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;font-size:13.5px;color:#e2e8f0}
+  .meta b{color:#fff}
+  main{padding:22px 0 40px}
+  section{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:18px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+  h2{font-size:18px;color:var(--navy);margin:0 0 12px;display:flex;align-items:center;gap:9px}
+  h2 .n{background:var(--navy);color:#fff;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;flex:none}
+  h2 small{color:var(--muted);font-weight:400;font-size:14px}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 22px}
+  .kv{border-bottom:1px dashed #e5eaf0;padding:6px 0}
+  .kv .k{font-size:12.5px;color:var(--muted)}
+  .kv .v{font-weight:600}
+  .tablewrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:#eef3f8;color:var(--navy);font-weight:600}
+  td .en{display:block;color:var(--muted);font-size:12.5px}
+  .badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+  .ok{background:var(--greenbg);color:var(--green)}
+  .warn{background:var(--amberbg);color:var(--amberfg)}
+  .legend{font-size:13px;color:var(--muted);margin:0 0 10px}
+  .summary{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .pill{border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:#f8fafc;font-size:13.5px}
+  .pill b{font-size:18px;display:block}
+  .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .box{border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+  .box h3{margin:0 0 8px;font-size:15px;color:var(--navy)}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#f1f5f9;padding:1px 6px;border-radius:4px}
+  ul{margin:6px 0 0 18px;padding:0}
+  .gaps li{margin-bottom:5px}
+  .disc{background:#f8fafc;border-left:4px solid var(--navy);font-size:13.5px;color:#334155}
+  .offer{background:var(--navy);color:#fff;border:none}
+  .offer h2{color:#fff}
+  .offer h2 .n{background:var(--amber);color:#1f2937}
+  .price{font-size:30px;font-weight:800;color:#fbbf24}
+  .offer .cols{align-items:start}
+  .offer ul{color:#e2e8f0}
+  .btn{display:inline-block;background:var(--amber);color:#1f2937;font-weight:700;padding:9px 16px;border-radius:6px;text-decoration:none;margin-top:10px}
+  footer{color:var(--muted);font-size:12.5px;text-align:center;padding:0 18px 30px}
+  @media (max-width:720px){.grid,.cols{grid-template-columns:1fr}h1{font-size:21px}section{padding:14px}body{font-size:14px}
+    table.seven, table.seven tbody, table.seven tr, table.seven td{display:block;width:100%}
+    table.seven thead{display:none}
+    table.seven tr{border:1px solid var(--line);border-radius:8px;margin-bottom:10px;overflow:hidden}
+    table.seven td{border:none;border-bottom:1px dashed #e5eaf0;padding:6px 10px}
+    table.seven td:first-child{background:#eef3f8;color:var(--navy);font-weight:700}
+    table.seven td:first-child::before{content:"#"}
+  }
+</style>
+</head>
+<body>
+<div class="banner">EXAMPLE DATA / 演示样例 — 虚构产品与虚构编号，仅用于展示交付格式 · Fictional product and IDs, for format demonstration only</div>
+
+<header class="top">
+  <div class="wrap">
+    <span class="kicker">US CPSC eFiling · Certificate Data-Prep Package</span>
+    <h1>美国 CPSC eFiling 证书数据整理包 · 样例交付页<br><span style="font-size:17px;font-weight:400;color:#cbd5e1">Sample Deliverable: 1 SKU</span></h1>
+    <p>把工厂现有的检测报告与证书资料，整理成美国进口商和报关行申报所需的结构化字段。</p>
+    <div class="meta">
+      <span>样例 SKU：<b>DEMO-RC-12V-RED</b></span>
+      <span>产品：<b>12V 儿童电动骑乘车（可充电锂电池）</b></span>
+      <span>目的国：<b>美国 United States</b></span>
+      <span>整理方：<b>克瑞斯</b></span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <h2><span class="n">A</span>产品与 CPSC 适用性摘要 <small>/ Product &amp; CPSC applicability summary</small></h2>
+    <div class="grid">
+      <div class="kv"><div class="k">产品名称 Product name (model)</div><div class="v">Kids' 12V Ride-On Car, Model DEMO-RC-12V（示例）</div></div>
+      <div class="kv"><div class="k">主要产品编号 Primary Product ID</div><div class="v"><span class="mono">DEMO-RC-12V-RED</span> · 类型 Type: SKU</div></div>
+      <div class="kv"><div class="k">其他编号 Additional identifiers</div><div class="v">Model Number: DEMO-RC-12V · UPC: 000000000000（示例）</div></div>
+      <div class="kv"><div class="k">适用年龄 Intended age</div><div class="v">3 岁以上 / Ages 3+</div></div>
+      <div class="kv"><div class="k">电池 Battery</div><div class="v">12V 可充电锂电池组 / Rechargeable lithium-ion battery pack（示例）</div></div>
+      <div class="kv"><div class="k">证书类型 Certificate type</div><div class="v">CPC — Children's Product Certificate（儿童产品证书）</div></div>
+      <div class="kv"><div class="k">是否需要 eFiling eFiling required?</div><div class="v">是 — 需 CPC 的儿童产品属于受监管消费品 <span class="en" style="font-weight:400;color:#64748b;font-size:12.5px">Yes — children's products requiring a CPC are regulated consumer products subject to eFiling.</span></div></div>
+      <div class="kv"><div class="k">相关时间节点 Relevant dates</div><div class="v">一般进口已于 2026-07-08 强制；FTZ 2027-01-08；国际邮政 2027-01-20；无小额豁免</div></div>
+    </div>
+    <p style="font-size:13px;color:#64748b;margin:12px 0 0">说明：适用性摘要仅根据委托方提供的资料和 CPSC 公开信息做资料层面的归类，不构成合规判定或法律意见。</p>
+  </section>
+
+  <section>
+    <h2><span class="n">B</span>7 项证书数据结构化表 <small>/ 7 certificate data elements, structured (ZH-EN)</small></h2>
+    <p class="legend"><span class="badge ok">✓ 已齐全 Complete</span> 资料中已找到并核对一致 &nbsp;&nbsp; <span class="badge warn">! 待补充 / 待确认 Gap</span> 缺失、不一致或需进口商确认</p>
+    <div class="tablewrap">
+    <table class="seven">
+      <thead><tr><th style="width:4%">#</th><th style="width:22%">数据项 Data element</th><th>整理结果（示例）Structured value (example)</th><th style="width:13%">状态 Status</th><th style="width:24%">说明 / 缺口 Note / gap</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>产品识别<span class="en">Product Identification</span></td><td>Primary Product ID: <span class="mono">DEMO-RC-12V-RED</span> (SKU)<br>Model: DEMO-RC-12V · Color: Red</td><td><span class="badge warn">! 待确认</span></td><td>检测报告写 “DEMO-RC12V”，外箱标签写 “DEMO-RC-12V”，型号写法不一致，需统一。<span class="en">Model written differently on test report vs. carton label.</span></td></tr>
+        <tr><td>2</td><td>适用法规清单 / 检测豁免<span class="en">List of Applicable Rules and/or Testing Exclusions</span></td><td>检测报告列明：ASTM F963（玩具安全）、CPSIA 总铅 / 邻苯、16 CFR 1501（小零件）等（示例）<span class="en">Citation codes to be confirmed against CPSC citation list.</span></td><td><span class="badge warn">! 待确认</span></td><td>需由进口商/报关行对照 CPSC 引用代码表确认代码；锂电池相关要求请与买家确认是否需补充资料。<span class="en">Citation codes to be confirmed; check lithium-battery documentation with buyer.</span></td></tr>
+        <tr><td>3</td><td>证书签发方识别<span class="en">Identification of Certifier</span></td><td>Example Imports LLC（美国进口商，示例）<br>Contact: compliance@example-importer.test（示例）</td><td><span class="badge warn">! 待补充</span></td><td>证书签发方应为美国进口商；其公司地址与联系人尚未提供。<span class="en">Importer address and contact person not yet provided.</span></td></tr>
+        <tr><td>4</td><td>检测记录联系人<span class="en">Contact for Records</span></td><td>Example Imports LLC — Compliance Dept.（示例）<br>records@example-importer.test · +1-000-000-0000（示例）</td><td><span class="badge ok">✓ 已齐全</span></td><td>买家可使用部门名称 + 公共邮箱。<span class="en">Job title/department plus generic email is acceptable.</span></td></tr>
+        <tr><td>5</td><td>生产日期与地点<span class="en">Manufacture Date and Place</span></td><td>Manufacture Date: 11/2026<br>Example Toy Manufacturing Co., Ltd., [完整工厂地址，示例], Guangdong, China</td><td><span class="badge ok">✓ 已齐全</span></td><td>生产月份与工厂完整地址已从生产记录中提取。<span class="en">Month/year and full factory address extracted.</span></td></tr>
+        <tr><td>6</td><td>检测日期与地点<span class="en">Test Date and Place</span></td><td>Last Test Date: 09/18/2026（示例）<br>Lab: Example Testing Lab (CPSC-accepted, 示例) · Report No. EX-2026-0001</td><td><span class="badge warn">! 待确认</span></td><td>实验室 CPSC ID 未在报告首页显示，需从报告附页或 CPSC 认可实验室名单核对。<span class="en">Lab CPSC-ID not on report cover; to be verified.</span></td></tr>
+        <tr><td>7</td><td>声明 / 证明<span class="en">Attestation</span></td><td>由证书签发方（美国进口商）确认并声明。<span class="en">To be attested by the certifier (U.S. importer).</span></td><td><span class="badge warn">! 待确认</span></td><td>需进口商核对全部字段后确认，我们不代为声明。<span class="en">Importer to review and attest; we do not attest on their behalf.</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="summary">
+      <div class="pill"><b style="color:#15803d">2</b>已齐全 Complete</div>
+      <div class="pill"><b style="color:#b45309">5</b>待补充 / 待确认 Gaps</div>
+      <div class="pill"><b>7</b>证书数据项 Elements</div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">C</span>报关行交接页 <small>/ Broker Handoff Sheet (English, ready to forward)</small></h2>
+    <div class="cols">
+      <div class="box">
+        <h3>Option 1 · Reference PGA Message Set</h3>
+        <p style="font-size:13.5px;margin:0 0 8px">Use if the importer has pre-entered this certificate in the CPSC Product Registry. The broker files only these 3 Certificate Identifiers:</p>
+        <table>
+          <tbody>
+            <tr><td>Certifier ID</td><td><span class="mono">EXAMPLE-IMPORTER</span> <span class="badge warn">! from importer</span></td></tr>
+            <tr><td>Product ID</td><td><span class="mono">DEMO-RC-12V-RED</span></td></tr>
+            <tr><td>Version ID</td><td><span class="mono">V001</span> <span class="badge warn">! from importer</span></td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:12.5px;color:#64748b;margin:8px 0 0">Certifier ID and Version ID are created by the importer in its Product Registry account. Update the Version ID after any certificate change (e.g., re-test).</p>
+      </div>
+      <div class="box">
+        <h3>Option 2 · Full PGA Message Set</h3>
+        <p style="font-size:13.5px;margin:0 0 8px">Use if the importer files full certificate data at each entry. The broker needs:</p>
+        <table>
+          <tbody>
+            <tr><td>Product ID</td><td>DEMO-RC-12V-RED (SKU)</td></tr>
+            <tr><td>Citation Codes</td><td>See element #2 — to be confirmed</td></tr>
+            <tr><td>Manufacture Date</td><td>11/2026</td></tr>
+            <tr><td>Manufacture Place</td><td>Example Toy Manufacturing Co., Ltd., Guangdong, China</td></tr>
+            <tr><td>Product Test Date</td><td>09/18/2026</td></tr>
+            <tr><td>Testing Laboratory</td><td>Example Testing Lab (CPSC-ID to be verified)</td></tr>
+            <tr><td>Point of Contact</td><td>Example Imports LLC — Compliance Dept.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <h3 style="font-size:15px;color:#0b2e4f;margin:16px 0 4px">待办缺口清单 / Open items before filing</h3>
+    <ul class="gaps" style="font-size:14px">
+      <li>统一型号写法：检测报告、外箱标签、发票上的 Model No. 保持一致。<span style="color:#64748b">Align model number across test report, carton label and invoice.</span></li>
+      <li>请进口商提供公司地址、联系人，以及（如用 Reference 方式）Certifier ID 和 Version ID。</li>
+      <li>核对检测实验室的 CPSC ID。</li>
+      <li>确认适用法规引用代码，以及锂电池相关资料是否需要一并提供给买家。</li>
+      <li>进口商核对全部字段后完成声明（Attestation）。</li>
+    </ul>
+  </section>
+
+  <section class="disc">
+    <b>免责声明 / Disclaimer：</b>本页为演示样例，所有产品、公司、编号均为虚构。本服务仅提供 CPSC eFiling 相关的资料整理与字段结构化服务，不替代第三方实验室检测及报关行法律申报。我们不是 CPSC 认可实验室、认证机构、报关行或律师，不出具检测报告或证书，不做合规判定，也不代为申报。证书签发与申报责任属于美国进口商（或其授权方）。
+    <br><span style="color:#64748b">This page is a demonstration with fictional data. We provide document organization and data-field structuring only; we do not replace third-party lab testing or the broker's legal filing, and we do not issue certificates or determine compliance.</span>
+  </section>
+
+  <section class="offer">
+    <h2><span class="n">★</span>试点服务 <small style="color:#cbd5e1">/ Pilot service</small></h2>
+    <div class="cols">
+      <div>
+        <div class="price">¥1,680 <span style="font-size:15px;color:#e2e8f0;font-weight:400">/ 最多 5 个 SKU · up to 5 SKUs</span></div>
+        <ul>
+          <li>每个 SKU：适用性摘要 + 7 项数据中英对照表 + 缺口标注</li>
+          <li>英文报关行交接页（Reference 三码 / Full 7 项）</li>
+          <li>可直接转发美国买家或报关行的 PDF</li>
+        </ul>
+      </div>
+      <div>
+        <p style="margin:0;color:#e2e8f0"><b style="color:#fff">先免费核对 1 个 SKU</b>：发来该 SKU 的检测报告和现有证书，我们告诉您还缺哪些 eFiling 数据。</p>
+        <p style="margin:8px 0 0;color:#e2e8f0">付款：微信 / 支付宝 · 50% 定金，交付后付尾款<br>WeChat / Alipay · 50% deposit, balance on delivery</p>
+        <span class="btn">联系 / Contact：克瑞斯 · 微信 wxid_dntp26e6higj22</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>US CPSC eFiling Certificate Data-Prep · 演示样例 Sample · 克瑞斯 · 资料依据：cpsc.gov eFiling、CPSC eFiling CATAIR、16 CFR Part 1110</footer>
+</body>
+</html>
